@@ -12,8 +12,8 @@
 # never be both pinned here and negotiable in a manifest.
 pins:
   ack:
-    kubernetes_version: "1.32.1-aliyun.1"
+    kubernetes_version: "1.33.1-aliyun.1"
   ack-nodepool:
     image_type: AliyunLinux3
     runtime_name: containerd
-    runtime_version: "1.6.28"
+    runtime_version: "1.7.13"
