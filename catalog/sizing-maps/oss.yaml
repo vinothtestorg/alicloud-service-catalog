@@ -2,5 +2,5 @@
 # BU manifests are never touched.
 sizes:
   small: { lifecycle_days: 7 }
-  medium: { lifecycle_days: 30 }
-  large: { lifecycle_days: 90 }
+  medium: { lifecycle_days: 14 }
+  large: { lifecycle_days: 180 }
