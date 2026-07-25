@@ -23,11 +23,6 @@
         "large"
       ],
       "x-virtual": true
-    },
-    "kubernetes_version": {
-      "type": "string",
-      "default": "1.32.1-aliyun.1",
-      "description": "Kubernetes version"
     }
   },
   "required": [
@@ -41,6 +36,6 @@
     "name": "ack",
     "registry_subpath": "",
     "internal_variable_count": 7,
-    "exposed_count": 3
+    "exposed_count": 2
   }
 }
