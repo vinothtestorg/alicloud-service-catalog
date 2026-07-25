@@ -8,6 +8,11 @@ import yaml
 root = pathlib.Path(__file__).resolve().parents[1] / "catalog"
 matrix = yaml.safe_load((root / "template-matrix.yaml").read_text())["modules"]
 
+pins_file = root / "platform-pins.yaml"
+pins = {}
+if pins_file.exists():
+    pins = yaml.safe_load(pins_file.read_text()).get("pins") or {}
+
 index = {"claims": []}
 for schema_file in sorted(root.glob("claim-schemas/*/*.json")):
     s = json.loads(schema_file.read_text())
@@ -27,6 +32,10 @@ for schema_file in sorted(root.glob("claim-schemas/*/*.json")):
     sizes = s["properties"].get("size", {}).get("enum")
     if sizes:
         entry["sizes"] = sizes
+    # Advertised so a BU can see what is fixed for them, and why their manifest
+    # cannot set it.
+    if mod in pins:
+        entry["platform_pinned"] = sorted(pins[mod])
     index["claims"].append(entry)
 
 (root.parent / "index.json").write_text(json.dumps(index, indent=2) + "\n")

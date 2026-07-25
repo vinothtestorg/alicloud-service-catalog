@@ -46,7 +46,7 @@
   "x-module": {
     "name": "ack-nodepool",
     "registry_subpath": "modules/nodepool",
-    "internal_variable_count": 7,
+    "internal_variable_count": 10,
     "exposed_count": 4
   }
 }

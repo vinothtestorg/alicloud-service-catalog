@@ -1,0 +1,19 @@
+# Governance-owned platform pins.
+#
+# These values are never BU-settable and are not size-dependent, so they belong
+# neither on the claim surface nor in a sizing map.
+#
+# An ACK upgrade is a change to THIS file and nothing else: merging advances the
+# nonprod channel, every consuming stack renders a reviewable diff with no manifest
+# touched, and within each cluster stack the control plane and its node pools move
+# in ONE atomic plan — which is precisely why node pools stay in the platform stack.
+#
+# The guard asserts these keys never also appear on a claim surface, so a field can
+# never be both pinned here and negotiable in a manifest.
+pins:
+  ack:
+    kubernetes_version: "1.32.1-aliyun.1"
+  ack-nodepool:
+    image_type: AliyunLinux3
+    runtime_name: containerd
+    runtime_version: "1.6.28"

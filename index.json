@@ -9,13 +9,14 @@
         "name",
         "size"
       ],
-      "optional": [
-        "kubernetes_version"
-      ],
+      "optional": [],
       "sizes": [
         "small",
         "medium",
         "large"
+      ],
+      "platform_pinned": [
+        "kubernetes_version"
       ]
     },
     {
@@ -48,6 +49,11 @@
         "small",
         "medium",
         "large"
+      ],
+      "platform_pinned": [
+        "image_type",
+        "runtime_name",
+        "runtime_version"
       ]
     },
     {

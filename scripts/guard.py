@@ -103,6 +103,30 @@ for mod, entry in matrix.items():
                     f"{mod}.references.{field}: the claim schema exposes no '{field}' field"
                 )
 
+# --- platform pins ---------------------------------------------------------------
+# A pinned field must never also be claimable. If it were, an upgrade would stop
+# being one governance action and become a negotiation with every manifest that set
+# it — the whole reason these live here.
+pins_file = CATALOG / "platform-pins.yaml"
+pins = {}
+if pins_file.exists():
+    pins = yaml.safe_load(pins_file.read_text()).get("pins") or {}
+
+for mod, fields in pins.items():
+    if mod not in matrix:
+        errors.append(f"platform-pins: '{mod}' is not a claim type in the matrix")
+    schema_file = CATALOG / "claim-schemas" / mod / "v1.json"
+    if not schema_file.exists():
+        errors.append(f"platform-pins: '{mod}' has no claim schema")
+        continue
+    props = json.loads(schema_file.read_text())["properties"]
+    for field in fields:
+        if field in props:
+            errors.append(
+                f"platform-pins: '{mod}.{field}' is pinned but is also exposed on the "
+                f"claim surface — a pinned field must not be BU-settable"
+            )
+
 for path in ROOT.rglob("*"):
     if not path.is_file() or ".git/" in str(path):
         continue
