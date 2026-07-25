@@ -1,0 +1,37 @@
+name: promote-catalog-to-prod
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type the commit SHA that catalog-nonprod currently points at.
+        required: true
+
+# Governance-only gate. Advances catalog-prod onto whatever catalog-nonprod has
+# been soaking, so every prod app repo picks the change up on its next render —
+# with zero commits in any app repo.
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.FORGE_TOKEN }}
+
+      - name: Promote nonprod -> prod
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          NONPROD="$(git rev-parse catalog-nonprod)"
+          if [ "${NONPROD#${{ inputs.confirm }}}" = "$NONPROD" ]; then
+            echo "::error::catalog-nonprod is at $NONPROD, which does not start with the confirmed SHA '${{ inputs.confirm }}'"
+            exit 1
+          fi
+          PREV="$(git rev-parse catalog-prod 2>/dev/null || echo none)"
+          git tag -f catalog-prod "$NONPROD"
+          git push -f origin refs/tags/catalog-prod
+          {
+            echo "### catalog-prod promoted"
+            echo "- from: \`$PREV\`"
+            echo "- to:   \`$NONPROD\`"
+          } >> "$GITHUB_STEP_SUMMARY"

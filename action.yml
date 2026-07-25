@@ -1,0 +1,53 @@
+name: alicloud-service-catalog
+description: >-
+  Materialise the governed claim catalog into the caller's workspace. This is a
+  data-carrier action: the payload IS the catalog, so consumers obtain it through
+  `uses:` with no token and no cross-repo checkout. GitHub hands the runner a
+  scoped, read-only, one-hour installation token to fetch this repository.
+
+inputs:
+  dest:
+    description: Directory to materialise the catalog into.
+    required: false
+    default: _catalog
+
+outputs:
+  digest:
+    description: sha256 content digest of the materialised catalog tree.
+    value: ${{ steps.carry.outputs.digest }}
+  ref:
+    description: Ref this catalog was resolved from (the rollout channel).
+    value: ${{ steps.carry.outputs.ref }}
+  repository:
+    description: Repository this catalog came from.
+    value: ${{ steps.carry.outputs.repository }}
+
+runs:
+  using: composite
+  steps:
+    - id: carry
+      shell: bash
+      env:
+        SRC: ${{ github.action_path }}
+        DEST: ${{ inputs.dest }}
+        ACTION_REF: ${{ github.action_ref }}
+        ACTION_REPO: ${{ github.action_repository }}
+      run: |
+        set -euo pipefail
+        rm -rf "$DEST"
+        mkdir -p "$DEST"
+        cp -R "$SRC/catalog" "$DEST/catalog"
+        cp "$SRC/index.json" "$DEST/index.json"
+        # Content-addressed provenance. A commit SHA is unavailable here because the
+        # runner unpacks an action repo as a tarball rather than a git clone, so we
+        # digest the tree instead — which is a stronger claim anyway.
+        digest="$(cd "$DEST" && find . -type f -print0 | LC_ALL=C sort -z \
+                    | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+        {
+          echo "digest=$digest"
+          echo "ref=${ACTION_REF:-unknown}"
+          echo "repository=${ACTION_REPO:-unknown}"
+        } >> "$GITHUB_OUTPUT"
+        echo "catalog materialised at $DEST"
+        echo "  channel : ${ACTION_REPO:-unknown}@${ACTION_REF:-unknown}"
+        echo "  digest  : $digest"

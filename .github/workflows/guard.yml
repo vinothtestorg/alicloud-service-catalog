@@ -1,0 +1,25 @@
+name: guard
+on:
+  pull_request:
+    paths: ["catalog/**", "scripts/**", "action.yml"]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pyyaml
+      - name: Catalog consistency guard
+        run: python scripts/guard.py
+      - name: index.json must match the schemas it describes
+        run: |
+          set -euo pipefail
+          python scripts/build_index.py
+          if ! git diff --quiet -- index.json; then
+            echo "::error::index.json is stale — it will be rebuilt on merge, but review the diff:"
+            git --no-pager diff -- index.json
+            exit 1
+          fi
+          echo "index.json is current"

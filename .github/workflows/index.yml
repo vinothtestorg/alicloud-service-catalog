@@ -1,0 +1,47 @@
+name: rebuild-index-and-release-nonprod
+on:
+  push:
+    branches: [main]
+    paths: ["catalog/**", "scripts/**", "action.yml"]
+
+# Merging to main publishes onto the NONPROD channel only. Prod is a separate,
+# deliberate promotion (promote.yml) so a catalog change always soaks first.
+jobs:
+  release-nonprod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.FORGE_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pyyaml
+
+      - name: Guard
+        run: python scripts/guard.py
+
+      - name: Rebuild index
+        run: python scripts/build_index.py
+
+      - name: Commit index if it changed
+        run: |
+          set -euo pipefail
+          git config user.name  "catalog-bot"
+          git config user.email "catalog-bot@users.noreply.github.com"
+          if git diff --quiet -- index.json; then
+            echo "index.json unchanged"
+          else
+            git add index.json
+            git commit -m "chore: rebuild catalog index"
+            git push
+          fi
+
+      - name: Advance the nonprod channel ref
+        run: |
+          set -euo pipefail
+          git tag -f catalog-nonprod HEAD
+          git push -f origin refs/tags/catalog-nonprod
+          echo "catalog-nonprod -> $(git rev-parse --short HEAD)"
+          echo "### catalog-nonprod advanced to \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"

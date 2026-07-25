@@ -1,0 +1,12 @@
+# Which module version + stack-template version stack-forge uses per claim type.
+# BUs never choose versions; bump PRs edit this file, and the nonprod channel soaks
+# the change before the prod channel ref is advanced onto the same commit.
+modules:
+  oss:
+    module_source: app.terraform.io/__TFC_ORG__/oss-bucket/alicloud
+    module_version: "~> 1.1"
+    template: oss/v1
+  redis:
+    module_source: app.terraform.io/__TFC_ORG__/redis/alicloud
+    module_version: "~> 1.0"
+    template: redis/v1

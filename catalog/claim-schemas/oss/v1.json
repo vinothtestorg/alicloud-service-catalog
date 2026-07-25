@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim-schemas/oss/v1.json",
+  "title": "oss claim (v1)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "oss"
+    },
+    "claimSchema": {
+      "const": "oss/v1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,30}$",
+      "description": "Logical name; env + account suffix appended automatically to form the bucket name",
+      "x-virtual": true
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "x-virtual": true
+    },
+    "force_destroy": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow destroying a non-empty bucket"
+    }
+  },
+  "required": [
+    "type",
+    "claimSchema",
+    "name",
+    "size"
+  ],
+  "additionalProperties": false,
+  "x-module": {
+    "name": "oss",
+    "internal_variable_count": 4,
+    "exposed_count": 3
+  }
+}

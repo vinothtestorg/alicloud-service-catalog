@@ -1,0 +1,6 @@
+# Governance-owned. Changing an instance class here rolls out via the channel refs —
+# BU manifests are never touched.
+sizes:
+  small: { instance_class: redis.master.small.default }
+  medium: { instance_class: redis.master.mid.default }
+  large: { instance_class: redis.master.large.default }

@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "type": "oss",
+      "claimSchema": "oss/v1",
+      "schema_path": "catalog/claim-schemas/oss/v1.json",
+      "module_version": "~> 1.1",
+      "required": [
+        "name",
+        "size"
+      ],
+      "optional": [
+        "force_destroy"
+      ],
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    {
+      "type": "redis",
+      "claimSchema": "redis/v1",
+      "schema_path": "catalog/claim-schemas/redis/v1.json",
+      "module_version": "~> 1.0",
+      "required": [
+        "name",
+        "size"
+      ],
+      "optional": [
+        "engine_version"
+      ],
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ]
+    }
+  ]
+}

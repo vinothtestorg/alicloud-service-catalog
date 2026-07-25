@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim-schemas/redis/v1.json",
+  "title": "redis claim (v1)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "redis"
+    },
+    "claimSchema": {
+      "const": "redis/v1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,30}$",
+      "description": "Logical name; env suffix appended automatically"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "x-virtual": true
+    },
+    "engine_version": {
+      "type": "string",
+      "default": "7.0",
+      "description": "Redis engine version"
+    }
+  },
+  "required": [
+    "type",
+    "claimSchema",
+    "name",
+    "size"
+  ],
+  "additionalProperties": false,
+  "x-module": {
+    "name": "redis",
+    "internal_variable_count": 6,
+    "exposed_count": 3
+  }
+}

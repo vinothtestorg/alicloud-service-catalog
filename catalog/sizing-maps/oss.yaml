@@ -1,0 +1,6 @@
+# Governance-owned. Changing a value here rolls out via the channel refs —
+# BU manifests are never touched.
+sizes:
+  small: { lifecycle_days: 7 }
+  medium: { lifecycle_days: 30 }
+  large: { lifecycle_days: 90 }
