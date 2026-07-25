@@ -1,6 +1,11 @@
 # Which module version + stack-template version stack-forge uses per claim type.
 # BUs never choose versions; bump PRs edit this file, and the nonprod channel soaks
 # the change before the prod channel ref is advanced onto the same commit.
+#
+# `references` declares manifest-level links between components. The key is a claim
+# field, the value is the component type that field must name. stack-forge resolves
+# it to `component.<name>.<output>` in the rendered HCL, which is what makes Stacks
+# infer the dependency order.
 modules:
   oss:
     module_source: app.terraform.io/__TFC_ORG__/oss-bucket/alicloud
@@ -10,3 +15,23 @@ modules:
     module_source: app.terraform.io/__TFC_ORG__/redis/alicloud
     module_version: "~> 1.0"
     template: redis/v1
+
+  # The three below are published from ONE repo and therefore share ONE version tag.
+  # `//modules/<name>` selects a directory inside that single release. Pinning them
+  # to different constraints is not possible; the guard enforces it.
+  ack:
+    module_source: app.terraform.io/__TFC_ORG__/ack/alicloud
+    module_version: "~> 1.0"
+    template: ack/v1
+  ack-nodepool:
+    module_source: app.terraform.io/__TFC_ORG__/ack/alicloud//modules/nodepool
+    module_version: "~> 1.0"
+    template: ack-nodepool/v1
+    references:
+      cluster: ack
+  ack-ingress:
+    module_source: app.terraform.io/__TFC_ORG__/ack/alicloud//modules/ingress
+    module_version: "~> 1.0"
+    template: ack-ingress/v1
+    references:
+      cluster: ack

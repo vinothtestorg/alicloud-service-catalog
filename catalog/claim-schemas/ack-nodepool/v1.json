@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim-schemas/ack-nodepool/v1.json",
+  "title": "ack-nodepool claim (v1)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ack-nodepool"
+    },
+    "claimSchema": {
+      "const": "ack-nodepool/v1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,30}$",
+      "description": "Node pool name"
+    },
+    "cluster": {
+      "type": "string",
+      "description": "Name of the ack component in this manifest that owns this pool",
+      "x-virtual": true
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "x-virtual": true
+    },
+    "desired_size": {
+      "type": "integer",
+      "default": 2,
+      "description": "Node count"
+    }
+  },
+  "required": [
+    "type",
+    "claimSchema",
+    "name",
+    "cluster",
+    "size"
+  ],
+  "additionalProperties": false,
+  "x-module": {
+    "name": "ack-nodepool",
+    "registry_subpath": "modules/nodepool",
+    "internal_variable_count": 7,
+    "exposed_count": 4
+  }
+}

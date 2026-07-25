@@ -1,0 +1,6 @@
+# Governance-owned. Changing an instance type here rolls out via the channel refs —
+# BU manifests are never touched.
+sizes:
+  small: { instance_types: [ecs.g6.large], system_disk_size: 60 }
+  medium: { instance_types: [ecs.g6.xlarge], system_disk_size: 120 }
+  large: { instance_types: [ecs.g6.2xlarge], system_disk_size: 200 }
