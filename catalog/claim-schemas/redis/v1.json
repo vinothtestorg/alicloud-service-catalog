@@ -28,6 +28,11 @@
       "type": "string",
       "default": "7.0",
       "description": "Redis engine version"
+    },
+    "maintain_start_time": {
+      "type": "string",
+      "default": "02:00Z",
+      "description": "Maintenance window start (UTC HH:mmZ)"
     }
   },
   "required": [
@@ -39,7 +44,7 @@
   "additionalProperties": false,
   "x-module": {
     "name": "redis",
-    "internal_variable_count": 6,
-    "exposed_count": 3
+    "internal_variable_count": 7,
+    "exposed_count": 4
   }
 }
