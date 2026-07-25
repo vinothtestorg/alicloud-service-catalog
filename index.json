@@ -9,9 +9,7 @@
         "name",
         "size"
       ],
-      "optional": [
-        "kubernetes_version"
-      ],
+      "optional": [],
       "sizes": [
         "small",
         "medium",
