@@ -1,6 +1,56 @@
 {
   "claims": [
     {
+      "type": "ack",
+      "claimSchema": "ack/v1",
+      "schema_path": "catalog/claim-schemas/ack/v1.json",
+      "module_version": "~> 1.0",
+      "required": [
+        "name",
+        "size"
+      ],
+      "optional": [
+        "kubernetes_version"
+      ],
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    {
+      "type": "ack-ingress",
+      "claimSchema": "ack-ingress/v1",
+      "schema_path": "catalog/claim-schemas/ack-ingress/v1.json",
+      "module_version": "~> 1.0",
+      "required": [
+        "name",
+        "cluster"
+      ],
+      "optional": [
+        "addon_version"
+      ]
+    },
+    {
+      "type": "ack-nodepool",
+      "claimSchema": "ack-nodepool/v1",
+      "schema_path": "catalog/claim-schemas/ack-nodepool/v1.json",
+      "module_version": "~> 1.0",
+      "required": [
+        "name",
+        "cluster",
+        "size"
+      ],
+      "optional": [
+        "desired_size"
+      ],
+      "sizes": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    {
       "type": "oss",
       "claimSchema": "oss/v1",
       "schema_path": "catalog/claim-schemas/oss/v1.json",

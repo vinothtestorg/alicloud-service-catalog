@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim-schemas/ack-ingress/v1.json",
+  "title": "ack-ingress claim (v1)",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "ack-ingress"
+    },
+    "claimSchema": {
+      "const": "ack-ingress/v1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{2,30}$",
+      "description": "Logical name for this ingress installation",
+      "x-virtual": true
+    },
+    "cluster": {
+      "type": "string",
+      "description": "Name of the ack component in this manifest to install into",
+      "x-virtual": true
+    },
+    "addon_version": {
+      "type": "string",
+      "default": "",
+      "description": "Pin a specific ingress addon version; empty means cluster default"
+    }
+  },
+  "required": [
+    "type",
+    "claimSchema",
+    "name",
+    "cluster"
+  ],
+  "additionalProperties": false,
+  "x-module": {
+    "name": "ack-ingress",
+    "registry_subpath": "modules/ingress",
+    "internal_variable_count": 3,
+    "exposed_count": 3
+  }
+}

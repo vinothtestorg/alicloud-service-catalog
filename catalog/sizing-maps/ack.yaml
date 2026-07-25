@@ -1,0 +1,6 @@
+# Governance-owned. Changing a value here rolls out via the channel refs —
+# BU manifests are never touched.
+sizes:
+  small: { cluster_spec: ack.standard }
+  medium: { cluster_spec: ack.pro.small }
+  large: { cluster_spec: ack.pro.small }

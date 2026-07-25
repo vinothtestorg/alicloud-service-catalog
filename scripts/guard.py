@@ -57,6 +57,52 @@ for schema_file in schemas:
     if len(shapes) > 1:
         errors.append(f"{ref}: sizing map entries resolve to inconsistent key sets {shapes}")
 
+# --- checks specific to repos that publish more than one claimable unit ---------
+# A module repo publishes ONE version per tag; `//modules/<name>` selects a
+# directory inside that single release. So every claim sourced from the same repo
+# MUST pin the same version, and each claim's source must end with the subpath its
+# schema was built from. Neither is enforceable by JSON Schema.
+subpaths = {}
+for schema_file in schemas:
+    s = json.loads(schema_file.read_text())
+    xm = s["x-module"]
+    subpaths[xm["name"]] = xm.get("registry_subpath", "")
+
+by_repo: dict[str, list[tuple[str, str]]] = {}
+for mod, entry in matrix.items():
+    source = entry.get("module_source", "")
+    repo, _, sub = source.partition("//")
+    by_repo.setdefault(repo, []).append((mod, entry.get("module_version", "")))
+
+    if mod in subpaths:
+        want = subpaths[mod]
+        if sub != want:
+            errors.append(
+                f"{mod}: module_source subpath is '{sub or '(root)'}' but the schema "
+                f"was built from '{want or '(root)'}'"
+            )
+
+for repo, entries in by_repo.items():
+    versions = {v for _, v in entries}
+    if len(versions) > 1:
+        detail = ", ".join(f"{m}={v}" for m, v in sorted(entries))
+        errors.append(
+            f"{repo}: claims from one repo must pin one version (a repo publishes a "
+            f"single version per tag), got {detail}"
+        )
+
+for mod, entry in matrix.items():
+    for field, target in (entry.get("references") or {}).items():
+        if target not in matrix:
+            errors.append(f"{mod}.references.{field}: target type '{target}' is not in the matrix")
+        schema_file = CATALOG / "claim-schemas" / mod / "v1.json"
+        if schema_file.exists():
+            props = json.loads(schema_file.read_text())["properties"]
+            if field not in props:
+                errors.append(
+                    f"{mod}.references.{field}: the claim schema exposes no '{field}' field"
+                )
+
 for path in ROOT.rglob("*"):
     if not path.is_file() or ".git/" in str(path):
         continue
