@@ -28,7 +28,8 @@
         "size"
       ],
       "optional": [
-        "engine_version"
+        "engine_version",
+        "maintain_start_time"
       ],
       "sizes": [
         "small",
